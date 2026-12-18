@@ -1,0 +1,17 @@
+services:
+  whatsapp-backend:
+    build: .
+    container_name: rk-raja-whatsapp-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      FRONTEND_URL: ${FRONTEND_URL}
+      SESSION_DIR: /data/session
+      BACKUP_DIR: /data/session_backups
+    volumes:
+      - whatsapp_session:/data
+volumes:
+  whatsapp_session:

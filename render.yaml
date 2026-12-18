@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: rk-raja-whatsapp-backend
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: rk-raja-whatsapp-session
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_DIR
+        value: /data/session
+      - key: BACKUP_DIR
+        value: /data/session_backups
+      - key: FRONTEND_URL
+        sync: false
